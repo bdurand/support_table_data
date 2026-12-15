@@ -12,26 +12,28 @@ end
 
 appraise "activerecord_7.2" do
   gem "activerecord", "~> 7.0.0"
-  gem "sqlite3", "~> 1.4.0"
+  gem "sqlite3", "~> 1.4"
   gem "concurrent-ruby", "1.3.4"
 end
 
 appraise "activerecord_7.1" do
   gem "activerecord", "~> 7.0.0"
-  gem "sqlite3", "~> 1.4.0"
+  gem "sqlite3", "~> 1.4"
   gem "concurrent-ruby", "1.3.4"
 end
 
 appraise "activerecord_7.0" do
   gem "activerecord", "~> 7.0.0"
-  gem "sqlite3", "~> 1.4.0"
+  gem "sqlite3", "~> 1.4"
   gem "concurrent-ruby", "1.3.4"
 end
 
 appraise "activerecord_6.1" do
   gem "activerecord", "~> 6.1.0"
-  gem "sqlite3", "~> 1.4.0"
+  gem "sqlite3", "~> 1.4"
   gem "concurrent-ruby", "1.3.4"
+  # attribute_guard 1.1.1 breaks ActiveRecord initializers on Ruby 2.6.
+  gem "attribute_guard", "1.1.0"
 end
 
 # attribute_guard is an optional integration; make sure nothing requires it to be installed.
