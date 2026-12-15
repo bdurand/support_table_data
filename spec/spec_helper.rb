@@ -37,5 +37,6 @@ RSpec.configure do |config|
     Group.delete_all
     Color.delete_all
     Shape.delete_all
+    Texture.delete_all
   end
 end

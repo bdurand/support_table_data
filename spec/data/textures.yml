@@ -1,0 +1,9 @@
+smooth:
+  id: 1
+  name: smooth
+  label: Smooth
+
+rough:
+  id: 2
+  name: rough
+  label: Rough

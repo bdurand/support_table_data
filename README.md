@@ -266,6 +266,8 @@ Status.sync_table_data!
 
 This will add any missing records to the table and update existing records so that the attributes in the table match the values in the data files. Records that do not appear in the data files will not be touched. Any attributes not specified in the data files will not be changed.
 
+If a model uses the [attribute_guard](https://github.com/bdurand/attribute_guard) gem to lock attributes, the sync unlocks them while it saves each existing record, because the data files are the canonical source for the values. Records that are saved through an autosave association keep their own locks.
+
 If you want to remove records from the database that are no longer in the data files, you can pass `delete_missing: true`:
 
 ```ruby

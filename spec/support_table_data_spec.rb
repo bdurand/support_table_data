@@ -64,6 +64,21 @@ RSpec.describe SupportTableData do
       expect { Color.sync_table_data! }.to raise_error(SupportTableData::ValidationError, /Validation failed for Color with id: 20 - Name can't be blank/)
     end
 
+    it "updates attributes that are locked with the attribute_guard gem" do
+      Texture.sync_table_data!
+      Texture.where(name: "smooth").update_all(label: "Changed")
+      Texture.sync_table_data!
+      expect(Texture.find_by!(name: "smooth").label).to eq "Smooth"
+    end
+
+    it "saves changes on a model that uses the attribute_guard gem with no locked attributes", if: defined?(AttributeGuard) do
+      Texture.sync_table_data!
+      Texture.where(id: 1).update_all(name: "changed")
+      allow(Texture).to receive(:locked_attribute_names).and_return([])
+      Texture.sync_table_data!
+      expect(Texture.find(1).name).to eq "smooth"
+    end
+
     it "does not delete extra rows by default" do
       Group.sync_table_data!
       extra = Group.new(name: "extra")
@@ -496,7 +511,7 @@ RSpec.describe SupportTableData do
 
   describe "support_table_classes" do
     it "gets a list of all loaded support table classes with dependencies listed first" do
-      expect(SupportTableData.support_table_classes).to eq [Shade, Group, Hue, Color, Invalid, Polygon, Shape, Size, Square]
+      expect(SupportTableData.support_table_classes).to eq [Shade, Group, Hue, Color, Invalid, Polygon, Shape, Size, Square, Texture]
     end
   end
 

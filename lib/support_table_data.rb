@@ -142,7 +142,7 @@ module SupportTableData
             end
             if support_table_record_changed?(record)
               changes << record.changes
-              record.save!
+              save_support_table_record!(record)
             end
 
             synced_ids << record.id if attributes
@@ -573,6 +573,20 @@ module SupportTableData
       end
 
       data
+    end
+
+    # Save an existing record that was updated from the data files. The data files are the
+    # canonical source for the record, so attributes locked with the attribute_guard gem are
+    # unlocked while the record is saved.
+    def save_support_table_record!(record)
+      locked_attributes = record.class.respond_to?(:locked_attribute_names) ? record.class.locked_attribute_names : []
+
+      # unlock_attributes does not call the block when it is not given any attributes.
+      if locked_attributes.empty? || !record.respond_to?(:unlock_attributes)
+        record.save!
+      else
+        record.unlock_attributes(*locked_attributes) { record.save! }
+      end
     end
 
     def support_table_record_changed?(record, seen = Set.new)

@@ -6,6 +6,7 @@ gemspec
 unless ENV["DEPENDABOT"]
   gem "sqlite3"
   gem "csv"
+  gem "attribute_guard"
 
   gem "rake"
   gem "rspec", "~> 3.11"

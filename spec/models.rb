@@ -52,6 +52,11 @@ ActiveRecord::Base.connection.tap do |connection|
     t.string :type
   end
 
+  connection.create_table(:textures) do |t|
+    t.string :name
+    t.string :label
+  end
+
   connection.create_table(:sizes) do |t|
     t.string :name
     t.string :label
@@ -73,5 +78,6 @@ autoload :Shape, File.expand_path("models/shape.rb", __dir__)
 autoload :Square, File.expand_path("models/square.rb", __dir__)
 autoload :Size, File.expand_path("models/size.rb", __dir__)
 autoload :ShadeHue, File.expand_path("models/shade_hue.rb", __dir__)
+autoload :Texture, File.expand_path("models/texture.rb", __dir__)
 autoload :Thing, File.expand_path("models/thing.rb", __dir__)
 autoload :Triangle, File.expand_path("models/triangle.rb", __dir__)
