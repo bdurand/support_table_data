@@ -4,6 +4,7 @@ source "https://rubygems.org"
 
 gem "sqlite3", "~> 1.4.0"
 gem "csv"
+gem "attribute_guard"
 gem "rake"
 gem "rspec", "~> 3.11"
 gem "activerecord", "~> 7.0.0"

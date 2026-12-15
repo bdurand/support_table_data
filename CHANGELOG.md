@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.1
+
+### Fixed
+
+- `sync_table_data!` now unlocks attributes locked with the [attribute_guard](https://github.com/bdurand/attribute_guard) gem while it saves an existing record. Previously the sync raised a `SupportTableData::ValidationError` when a data file changed the value of a locked attribute.
+
 ## 1.7.0
 
 ### Fixed
