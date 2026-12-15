@@ -71,7 +71,7 @@ RSpec.describe SupportTableData do
       expect(Texture.find_by!(name: "smooth").label).to eq "Smooth"
     end
 
-    it "saves changes on a model that uses the attribute_guard gem with no locked attributes" do
+    it "saves changes on a model that uses the attribute_guard gem with no locked attributes", if: defined?(AttributeGuard) do
       Texture.sync_table_data!
       Texture.where(id: 1).update_all(name: "changed")
       allow(Texture).to receive(:locked_attribute_names).and_return([])

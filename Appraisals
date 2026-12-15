@@ -33,3 +33,8 @@ appraise "activerecord_6.1" do
   gem "sqlite3", "~> 1.4.0"
   gem "concurrent-ruby", "1.3.4"
 end
+
+# attribute_guard is an optional integration; make sure nothing requires it to be installed.
+appraise "without_attribute_guard" do
+  remove_gem "attribute_guard"
+end
